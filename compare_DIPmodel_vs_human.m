@@ -17,7 +17,7 @@ SAMPFREQ_HUMAN_DATA_HZ = 100;
 height_m = 1.575; % height of preliminary subject
 mass_kg = 54.2;   % mass of preliminary subject
 com_height_m = 0.56*height_m; % estimate of CoM height
-gender = 'M';     % Female: 'F', Male: 'M'
+sex = 'M';        % Female: 'F', Male: 'M'
 pose = 'pose_I';
 agegroup = 1;     % Young: 1, Old: 2
 
@@ -60,7 +60,7 @@ end % iTrial = 1:3
 
 
 %% Double-inverted-pendulum model parameters
-lumped_params = getLumpedParams_DIP(mass_kg,height_m,gender,plane,pose,agegroup);
+lumped_params = getLumpedParams_DIP(mass_kg,height_m,sex,plane,pose,agegroup);
 lumped_params.h_foot = 0.07;        % distance of ankle joint from floor
 input_struct.lumped_params = lumped_params;
 input_struct.controller_params.K_x =... % feedback gains
